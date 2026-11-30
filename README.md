@@ -88,4 +88,4 @@ python3 realistic_ns3.py                # writes realistic_*, sensitivity_*, que
 
 ns-3 (C++) · Python · NumPy · pandas · Matplotlib · CMake
 
-Data Communication course project, National Dong Hwa University (NDHU), 2026.
+Data Communication course project, 2026.
