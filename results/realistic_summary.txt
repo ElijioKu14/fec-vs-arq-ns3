@@ -1,0 +1,64 @@
+Realistic ns-3 runs: window 64 for SR and Hybrid ARQ, ACKs through the same lossy channel (175,500,000 frames); FEC rows from the cross-check (no ACKs).
+
+Crossover BER (best FEC beats best ARQ by > 1 %): ideal -> realistic
+  random errors, fine grid          1ms goodput     6.90e-05 ->  6.69e-05
+  random errors, fine grid         50ms goodput     6.90e-05 -> every BER
+  random errors, fine grid        600ms goodput     6.91e-05 -> every BER
+  random errors, fine grid          1ms delay_mean  1.35e-05 ->  1.35e-05
+  random errors, fine grid         50ms delay_mean  3.01e-06 ->  3.01e-06
+  random errors, fine grid        600ms delay_mean  2.74e-06 ->  2.74e-06
+  random errors, fine grid          1ms delay_p99   4.87e-06 ->  4.87e-06
+  random errors, fine grid         50ms delay_p99   4.87e-06 ->  4.87e-06
+  random errors, fine grid        600ms delay_p99   4.87e-06 ->  4.87e-06
+  16-bit bursts, no interleaving    1ms goodput     3.28e-04 ->  3.10e-04
+  16-bit bursts, no interleaving   50ms goodput     3.28e-04 -> every BER
+  16-bit bursts, no interleaving  600ms goodput     3.28e-04 -> every BER
+  16-bit bursts, no interleaving    1ms delay_mean  1.03e-04 ->  1.03e-04
+  16-bit bursts, no interleaving   50ms delay_mean  1.47e-05 ->  1.47e-05
+  16-bit bursts, no interleaving  600ms delay_mean  1.40e-05 ->  1.40e-05
+  16-bit bursts, no interleaving    1ms delay_p99   3.16e-05 ->  3.16e-05
+  16-bit bursts, no interleaving   50ms delay_p99   3.16e-05 ->  3.16e-05
+  16-bit bursts, no interleaving  600ms delay_p99   3.16e-05 ->  3.16e-05
+
+Selective Repeat goodput on a clean link (BER 1e-6, random errors), Mbps: ideal -> window 64 + lossy ACKs
+  RTT   1ms:  9.81 ->  9.81   (Reed-Solomon FEC 8.75)
+  RTT  50ms:  9.81 ->  2.27   (Reed-Solomon FEC 8.75)
+  RTT 600ms:  9.81 ->  0.19   (Reed-Solomon FEC 8.75)
+
+Hybrid ARQ (window 64, lossy ACKs) vs best FEC, random errors, RTT 50 ms: goodput Mbps / loss
+  BER 1.0e-06: Hybrid  2.27 / 0   M3  8.75 / 0   SR  2.27 / 0
+  BER 1.0e-05: Hybrid  2.27 / 0   M3  8.75 / 0   SR  2.23 / 0
+  BER 1.0e-04: Hybrid  2.26 / 0   M3  8.75 / 0   SR  1.89 / 0
+  BER 1.0e-03: Hybrid  2.15 / 0   M3  8.75 / 0   SR  0.36 / 0.24
+  BER 1.0e-02: Hybrid  0.21 / 0.4   M2  3.28 / 0.59   SR  0.00 / 1
+
+Sensitivity, Selective Repeat goodput (Mbps), random errors: window x ACK loss (off/on)
+  BER 1e-05 RTT   1ms  W=8: 9.65/9.64   W=64: 9.65/9.64   W=1024: 9.65/9.64   W=inf: 9.65/9.64
+  BER 1e-05 RTT  50ms  W=8: 0.28/0.28   W=64: 2.23/2.23   W=1024: 9.65/9.64   W=inf: 9.65/9.64
+  BER 1e-05 RTT 600ms  W=8: 0.02/0.02   W=64: 0.19/0.19   W=1024: 2.98/2.98   W=inf: 9.65/9.64
+  BER 1e-04 RTT   1ms  W=8: 8.20/8.15   W=64: 8.20/8.15   W=1024: 8.20/8.15   W=inf: 8.20/8.15
+  BER 1e-04 RTT  50ms  W=8: 0.24/0.24   W=64: 1.90/1.89   W=1024: 8.20/8.15   W=inf: 8.20/8.15
+  BER 1e-04 RTT 600ms  W=8: 0.02/0.02   W=64: 0.16/0.16   W=1024: 2.54/2.53   W=inf: 8.20/8.15
+  BER 1e-03 RTT   1ms  W=8: 1.60/1.56   W=64: 1.60/1.56   W=1024: 1.60/1.56   W=inf: 1.60/1.56
+  BER 1e-03 RTT  50ms  W=8: 0.05/0.05   W=64: 0.37/0.36   W=1024: 1.60/1.56   W=inf: 1.60/1.56
+  BER 1e-03 RTT 600ms  W=8: 0.00/0.00   W=64: 0.03/0.03   W=1024: 0.50/0.48   W=inf: 1.60/1.56
+
+Finite queues, Selective Repeat with lossy ACKs: goodput Mbps / frame loss / mean delay ms (queue 0 = paced sender, no queueing)
+  BER 1e-05 RTT   1ms W=64   Q=0: 9.64/0/1   Q=16: 9.64/0.075/-   Q=100: 9.64/0/11   Q=1000: 9.64/0/11
+  BER 1e-05 RTT   1ms W=1024 Q=0: 9.64/0/1   Q=16: 9.62/0.85/-   Q=100: 9.64/0.5/-   Q=1000: 9.64/0.00036/187
+  BER 1e-05 RTT  50ms W=64   Q=0: 2.23/0/26   Q=16: 2.23/0/26   Q=100: 2.22/0/26   Q=1000: 2.22/0/26
+  BER 1e-05 RTT  50ms W=1024 Q=0: 9.64/0/26   Q=16: 9.64/0.24/-   Q=100: 9.64/0.17/-   Q=1000: 9.64/0/164
+  BER 1e-05 RTT 600ms W=64   Q=0: 0.19/0/312   Q=16: 0.19/0/312   Q=100: 0.19/0/312   Q=1000: 0.19/0/312
+  BER 1e-05 RTT 600ms W=1024 Q=0: 2.98/0/312   Q=16: 2.60/0.039/-   Q=100: 2.98/0.0025/330   Q=1000: 2.96/0/316
+  BER 1e-04 RTT   1ms W=64   Q=0: 8.15/0/1   Q=16: 8.15/0.092/-   Q=100: 8.15/0/13   Q=1000: 8.15/0/13
+  BER 1e-04 RTT   1ms W=1024 Q=0: 8.15/0/1   Q=16: 8.17/0.87/-   Q=100: 8.16/0.54/-   Q=1000: 8.15/0.00038/221
+  BER 1e-04 RTT  50ms W=64   Q=0: 1.89/0/35   Q=16: 1.87/0/36   Q=100: 1.82/0/37   Q=1000: 1.82/0/37
+  BER 1e-04 RTT  50ms W=1024 Q=0: 8.15/0/35   Q=16: 8.15/0.27/-   Q=100: 8.15/0.2/-   Q=1000: 8.15/3.3e-06/197
+  BER 1e-04 RTT 600ms W=64   Q=0: 0.16/0/419   Q=16: 0.16/0/420   Q=100: 0.16/3.3e-06/421   Q=1000: 0.16/3.3e-06/421
+  BER 1e-04 RTT 600ms W=1024 Q=0: 2.53/0/419   Q=16: 2.15/0.052/-   Q=100: 2.52/0.0037/440   Q=1000: 2.40/0/456
+  BER 1e-03 RTT   1ms W=64   Q=0: 1.56/0.24/-   Q=16: 1.57/0.62/-   Q=100: 1.56/0.24/-   Q=1000: 1.56/0.24/-
+  BER 1e-03 RTT   1ms W=1024 Q=0: 1.56/0.24/-   Q=16: 1.58/0.97/-   Q=100: 1.55/0.88/-   Q=1000: 1.56/0.25/-
+  BER 1e-03 RTT  50ms W=64   Q=0: 0.36/0.24/-   Q=16: 0.34/0.24/-   Q=100: 0.30/0.24/-   Q=1000: 0.30/0.24/-
+  BER 1e-03 RTT  50ms W=1024 Q=0: 1.56/0.24/-   Q=16: 1.55/0.72/-   Q=100: 1.56/0.63/-   Q=1000: 1.42/0.24/-
+  BER 1e-03 RTT 600ms W=64   Q=0: 0.03/0.24/-   Q=16: 0.03/0.24/-   Q=100: 0.03/0.24/-   Q=1000: 0.03/0.24/-
+  BER 1e-03 RTT 600ms W=1024 Q=0: 0.48/0.24/-   Q=16: 0.31/0.5/-   Q=100: 0.47/0.27/-   Q=1000: 0.38/0.24/-

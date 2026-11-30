@@ -1,0 +1,4 @@
+section,test,detail,expected,observed,passed
+rs,RS <= 16 byte errors,"4,800 random patterns, 1-16 byte errors (300 each)",4800/4800 corrected,4800/4800,True
+rs,RS burst,"solid 121-bit burst (<= 16 bytes) at every one of 1,920 positions",all corrected,1920/1920,True
+rs,RS 17 byte errors,"2,000 random patterns","all detected, 0 miscorrections","2000 detected, 0 miscorrected",True

@@ -1,0 +1,15 @@
+section,test,detail,expected,observed,passed
+noerr,no errors,"M0 No protection, depth 1",payload unchanged,unchanged,True
+noerr,no errors,"M1 Hamming (7,4), depth 1",payload unchanged,unchanged,True
+noerr,no errors,"M1 Hamming (7,4), depth 4",payload unchanged,unchanged,True
+noerr,no errors,"M1 Hamming (7,4), depth 16",payload unchanged,unchanged,True
+noerr,no errors,"M1 Hamming (7,4), depth 64",payload unchanged,unchanged,True
+noerr,no errors,"M2 BCH (63,51), depth 1",payload unchanged,unchanged,True
+noerr,no errors,"M2 BCH (63,51), depth 4",payload unchanged,unchanged,True
+noerr,no errors,"M2 BCH (63,51), depth 16",payload unchanged,unchanged,True
+noerr,no errors,"M2 BCH (63,51), depth 64",payload unchanged,unchanged,True
+noerr,no errors,"M3 Reed-Solomon (255,223), depth 1",payload unchanged,unchanged,True
+noerr,no errors,"M3 Reed-Solomon (255,223), depth 4",payload unchanged,unchanged,True
+noerr,no errors,"M3 Reed-Solomon (255,223), depth 16",payload unchanged,unchanged,True
+noerr,no errors,"M3 Reed-Solomon (255,223), depth 64",payload unchanged,unchanged,True
+noerr,no errors,CRC-32 attach -> check -> strip,"all pass, payload unchanged",64/64 pass,True

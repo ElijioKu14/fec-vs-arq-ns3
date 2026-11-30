@@ -1,0 +1,20 @@
+section,test,detail,expected,observed,passed
+interleaver,interleaver round trip,"Hamming (7,4), depth 1",original order restored,restored,True
+interleaver,interleaver round trip,"Hamming (7,4), depth 4",original order restored,restored,True
+interleaver,interleaver round trip,"Hamming (7,4), depth 16",original order restored,restored,True
+interleaver,interleaver round trip,"Hamming (7,4), depth 64",original order restored,restored,True
+interleaver,interleaver round trip,"BCH (63,51), depth 1",original order restored,restored,True
+interleaver,interleaver round trip,"BCH (63,51), depth 4",original order restored,restored,True
+interleaver,interleaver round trip,"BCH (63,51), depth 16",original order restored,restored,True
+interleaver,interleaver round trip,"BCH (63,51), depth 64",original order restored,restored,True
+interleaver,interleaver round trip,"Reed-Solomon (255,223), depth 1",original order restored,restored,True
+interleaver,interleaver round trip,"Reed-Solomon (255,223), depth 4",original order restored,restored,True
+interleaver,interleaver round trip,"Reed-Solomon (255,223), depth 16",original order restored,restored,True
+interleaver,interleaver round trip,"Reed-Solomon (255,223), depth 64",original order restored,restored,True
+interleaver,interleaver round trip,"Hybrid ARQ: RS(255,227) + CRC-32, depth 1",original order restored,restored,True
+interleaver,interleaver round trip,"Hybrid ARQ: RS(255,227) + CRC-32, depth 4",original order restored,restored,True
+interleaver,interleaver round trip,"Hybrid ARQ: RS(255,227) + CRC-32, depth 16",original order restored,restored,True
+interleaver,interleaver round trip,"Hybrid ARQ: RS(255,227) + CRC-32, depth 64",original order restored,restored,True
+interleaver,interleaver + Hamming,"solid burst of length 4 at ~300 positions, depth 4",all frames correct,all correct,True
+interleaver,interleaver + Hamming,"solid burst of length 16 at ~300 positions, depth 16",all frames correct,all correct,True
+interleaver,interleaver + Hamming,"solid burst of length 64 at ~300 positions, depth 64",all frames correct,all correct,True

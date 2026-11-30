@@ -1,0 +1,7 @@
+section,test,detail,expected,observed,passed
+hybrid,"RS(255,227) <= 14 byte errors","4,200 random patterns",all corrected,4200/4200,True
+hybrid,"RS(255,227) 15 byte errors","2,000 random patterns",all detected,2000/2000,True
+hybrid,Hybrid slots == full decode,"C1 p=0.01 L=0 depth 1, 160 codewords",identical accept/resend,identical (141 resends),True
+hybrid,Hybrid slots == full decode,"C2 p=0.01 L=16 depth 1, 160 codewords",identical accept/resend,identical (6 resends),True
+hybrid,Hybrid slots == full decode,"C2 p=0.01 L=4 depth 16, 160 codewords",identical accept/resend,identical (19 resends),True
+hybrid,Hybrid slots == full decode,"C2 p=0.01 L=64 depth 16, 160 codewords",identical accept/resend,identical (0 resends),True

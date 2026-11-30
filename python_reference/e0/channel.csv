@@ -1,0 +1,26 @@
+section,test,detail,expected,observed,passed
+channel,channel C1 BER,"p = 1e-06, 39,981 errors",within 5%,-0.05%,True
+channel,channel C1 BER,"p = 1e-05, 40,176 errors",within 5%,+0.44%,True
+channel,channel C1 BER,"p = 0.0001, 39,855 errors",within 5%,-0.36%,True
+channel,channel C1 BER,"p = 0.001, 39,901 errors",within 5%,-0.25%,True
+channel,channel C1 BER,"p = 0.003, 40,081 errors",within 5%,+0.20%,True
+channel,channel C1 BER,"p = 0.01, 39,856 errors",within 5%,-0.36%,True
+channel,channel C2 BER + burst,"p = 1e-06, L = 4, 40,581 errors, 20,190 bursts",both within 5%,"BER +1.45%, burst -0.25%",True
+channel,channel C2 BER + burst,"p = 1e-05, L = 4, 40,018 errors, 20,047 bursts",both within 5%,"BER +0.05%, burst +0.07%",True
+channel,channel C2 BER + burst,"p = 0.0001, L = 4, 39,586 errors, 19,778 bursts",both within 5%,"BER -1.04%, burst -0.27%",True
+channel,channel C2 BER + burst,"p = 0.001, L = 4, 40,187 errors, 20,062 bursts",both within 5%,"BER +0.47%, burst +0.44%",True
+channel,channel C2 BER + burst,"p = 0.003, L = 4, 39,616 errors, 19,877 bursts",both within 5%,"BER -0.96%, burst -0.54%",True
+channel,channel C2 BER + burst,"p = 0.01, L = 4, 39,748 errors, 19,908 bursts",both within 5%,"BER -0.63%, burst -0.16%",True
+channel,channel C2 BER + burst,"p = 1e-06, L = 16, 158,422 errors, 19,995 bursts",both within 5%,"BER -0.99%, burst -0.81%",True
+channel,channel C2 BER + burst,"p = 1e-05, L = 16, 161,857 errors, 19,886 bursts",both within 5%,"BER +1.16%, burst +1.81%",True
+channel,channel C2 BER + burst,"p = 0.0001, L = 16, 162,175 errors, 19,979 bursts",both within 5%,"BER +1.36%, burst +1.28%",True
+channel,channel C2 BER + burst,"p = 0.001, L = 16, 159,424 errors, 20,024 bursts",both within 5%,"BER -0.36%, burst -0.51%",True
+channel,channel C2 BER + burst,"p = 0.003, L = 16, 161,521 errors, 20,163 bursts",both within 5%,"BER +0.95%, burst +0.16%",True
+channel,channel C2 BER + burst,"p = 0.01, L = 16, 161,738 errors, 20,186 bursts",both within 5%,"BER +1.09%, burst -0.10%",True
+channel,channel C2 BER + burst,"p = 1e-06, L = 64, 641,540 errors, 20,105 bursts",both within 5%,"BER +0.24%, burst -0.17%",True
+channel,channel C2 BER + burst,"p = 1e-05, L = 64, 643,028 errors, 19,997 bursts",both within 5%,"BER +0.47%, burst +0.50%",True
+channel,channel C2 BER + burst,"p = 0.0001, L = 64, 636,185 errors, 19,972 bursts",both within 5%,"BER -0.60%, burst -0.44%",True
+channel,channel C2 BER + burst,"p = 0.001, L = 64, 649,738 errors, 20,100 bursts",both within 5%,"BER +1.52%, burst +0.97%",True
+channel,channel C2 BER + burst,"p = 0.003, L = 64, 635,682 errors, 19,736 bursts",both within 5%,"BER -0.67%, burst +0.68%",True
+channel,channel C2 BER + burst,"p = 0.01, L = 64, 641,586 errors, 20,155 bursts",both within 5%,"BER +0.25%, burst -0.58%",True
+channel,channel streaming,"C2 p = 1e-3, L = 16, 12 consecutive calls of random length",within 5%,+0.06%,True

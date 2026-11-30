@@ -1,0 +1,14 @@
+section,test,detail,expected,observed,passed
+delay,delay,"frame time, CRC frame 1,816 bits",0.1816 ms,0.1816 ms,True
+delay,delay,"frame time, RS frame 2,040 bits",0.2040 ms,0.2040 ms,True
+delay,delay,interleaver latency RS depth 16 = 23 codeword times,4.692 ms,4.6920 ms,True
+delay,delay,interleaver latency depth 1,0,0.0,True
+delay,delay,"attempt delay n = 3, RTT 50 ms",3*0.1816 + 2*50 + 25 = 125.5448 ms,125.5448 ms,True
+delay,delay,"FEC RS depth 16, RTT 600 ms, no errors",delay 0.204 + 4.692 + 300 = 304.896 ms; 8.7451 Mbps,304.896 ms; 8.7451 Mbps,True
+delay,delay,"SR goodput, clean link",1784 / 0.1816 ms = 9.8238 Mbps,9.8238 Mbps,True
+delay,delay,"SW goodput, clean link, RTT 1 ms",1784 / 1.1816 ms = 1.5098 Mbps,1.5098 Mbps,True
+delay,delay,"SR mean delay: 90 frames on attempt 1, 10 on attempt 2, RTT 50 ms",30.19976 ms,30.19976 ms; goodput 8.9307,True
+delay,delay,p99: 2 % vs 1 % of frames need a resend (RTT 50 ms),75.3632 ms vs 25.1816 ms,75.3632 vs 25.1816 ms,True
+delay,delay,all frames dropped,"goodput 0, loss 1, mean NaN, p99 inf","0.0, 1.0, nan, inf",True
+delay,delay,"Hybrid ARQ n = 2, depth 16, RTT 50 ms",84.7920 ms,84.7920 ms,True
+delay,delay,FEC with 2 % frame loss,"mean NaN, p99 inf (loss-aware)","nan, inf",True

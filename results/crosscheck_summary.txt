@@ -1,0 +1,59 @@
+ns-3 cross-check vs Python (891 ns-3 points, 445,508,640 frames simulated)
+CRC frames accepted although wrong: 0
+
+Crossover BER (lowest BER where the best FEC beats the best ARQ by > 1 %):
+  C1 fine grid                                   1ms goodput    ns-3  6.90e-05  Python  6.89e-05  diff +0.3%  PASS
+  C1 fine grid                                  50ms goodput    ns-3  6.90e-05  Python  6.89e-05  diff +0.3%  PASS
+  C1 fine grid                                 600ms goodput    ns-3  6.91e-05  Python  6.89e-05  diff +0.3%  PASS
+  C1 fine grid                                   1ms delay_mean ns-3  1.35e-05  Python  1.35e-05  diff -0.3%  PASS
+  C1 fine grid                                  50ms delay_mean ns-3  3.01e-06  Python  2.98e-06  diff +0.7%  PASS
+  C1 fine grid                                 600ms delay_mean ns-3  2.74e-06  Python  2.73e-06  diff +0.2%  PASS
+  C1 fine grid                                   1ms delay_p99  ns-3  4.87e-06  Python  4.87e-06  diff +0.0%  PASS
+  C1 fine grid                                  50ms delay_p99  ns-3  4.87e-06  Python  4.87e-06  diff +0.0%  PASS
+  C1 fine grid                                 600ms delay_p99  ns-3  4.87e-06  Python  4.87e-06  diff +0.0%  PASS
+  C2 L=16, no interleaving, coarse grid          1ms goodput    ns-3  3.28e-04  Python  3.28e-04  diff +0.0%  PASS
+  C2 L=16, no interleaving, coarse grid         50ms goodput    ns-3  3.28e-04  Python  3.28e-04  diff +0.0%  PASS
+  C2 L=16, no interleaving, coarse grid        600ms goodput    ns-3  3.28e-04  Python  3.28e-04  diff -0.0%  PASS
+  C2 L=16, no interleaving, coarse grid          1ms delay_mean ns-3  1.03e-04  Python  1.03e-04  diff +0.0%  PASS
+  C2 L=16, no interleaving, coarse grid         50ms delay_mean ns-3  1.47e-05  Python  1.48e-05  diff -0.1%  PASS
+  C2 L=16, no interleaving, coarse grid        600ms delay_mean ns-3  1.40e-05  Python  1.40e-05  diff -0.1%  PASS
+  C2 L=16, no interleaving, coarse grid          1ms delay_p99  ns-3  3.16e-05  Python  3.16e-05  diff +0.0%  PASS
+  C2 L=16, no interleaving, coarse grid         50ms delay_p99  ns-3  3.16e-05  Python  3.16e-05  diff +0.0%  PASS
+  C2 L=16, no interleaving, coarse grid        600ms delay_p99  ns-3  3.16e-05  Python  3.16e-05  diff +0.0%  PASS
+  C2 bursts, E3 interleaver depths, coarse       1ms goodput    ns-3  1.15e-04  Python  1.15e-04  diff -0.0%  PASS
+  C2 bursts, E3 interleaver depths, coarse      50ms goodput    ns-3  1.15e-04  Python  1.15e-04  diff -0.1%  PASS
+  C2 bursts, E3 interleaver depths, coarse     600ms goodput    ns-3  1.15e-04  Python  1.15e-04  diff +0.0%  PASS
+  C2 bursts, E3 interleaver depths, coarse       1ms goodput    ns-3  3.28e-04  Python  3.27e-04  diff +0.2%  PASS
+  C2 bursts, E3 interleaver depths, coarse      50ms goodput    ns-3  3.27e-04  Python  3.27e-04  diff -0.0%  PASS
+  C2 bursts, E3 interleaver depths, coarse     600ms goodput    ns-3  3.27e-04  Python  3.27e-04  diff -0.1%  PASS
+  C2 bursts, E3 interleaver depths, coarse       1ms goodput    ns-3  1.86e-03  Python  1.88e-03  diff -0.6%  PASS
+  C2 bursts, E3 interleaver depths, coarse      50ms goodput    ns-3  1.86e-03  Python  1.88e-03  diff -0.8%  PASS
+  C2 bursts, E3 interleaver depths, coarse     600ms goodput    ns-3  1.86e-03  Python  1.88e-03  diff -0.8%  PASS
+  C2 bursts, E3 interleaver depths, coarse       1ms delay_mean ns-3  1.27e-04  Python  1.27e-04  diff -0.1%  PASS
+  C2 bursts, E3 interleaver depths, coarse      50ms delay_mean ns-3  1.06e-05  Python  1.06e-05  diff +0.4%  PASS
+  C2 bursts, E3 interleaver depths, coarse     600ms delay_mean ns-3  5.19e-06  Python  5.03e-06  diff +3.1%  PASS
+  C2 bursts, E3 interleaver depths, coarse       1ms delay_mean ns-3  4.94e-04  Python  4.97e-04  diff -0.6%  PASS
+  C2 bursts, E3 interleaver depths, coarse      50ms delay_mean ns-3  2.24e-05  Python  2.23e-05  diff +0.5%  PASS
+  C2 bursts, E3 interleaver depths, coarse     600ms delay_mean ns-3  1.45e-05  Python  1.45e-05  diff -0.1%  PASS
+  C2 bursts, E3 interleaver depths, coarse       1ms delay_mean ns-3      none  Python      none  PASS
+  C2 bursts, E3 interleaver depths, coarse      50ms delay_mean ns-3  1.42e-03  Python  1.40e-03  diff +1.4%  PASS
+  C2 bursts, E3 interleaver depths, coarse     600ms delay_mean ns-3  8.22e-05  Python  8.17e-05  diff +0.6%  PASS
+  C2 bursts, E3 interleaver depths, coarse       1ms delay_p99  ns-3  3.16e-05  Python  3.16e-05  diff +0.0%  PASS
+  C2 bursts, E3 interleaver depths, coarse      50ms delay_p99  ns-3  3.16e-05  Python  3.16e-05  diff +0.0%  PASS
+  C2 bursts, E3 interleaver depths, coarse     600ms delay_p99  ns-3  3.16e-05  Python  3.16e-05  diff +0.0%  PASS
+  C2 bursts, E3 interleaver depths, coarse       1ms delay_p99  ns-3  3.16e-05  Python  3.16e-05  diff +0.0%  PASS
+  C2 bursts, E3 interleaver depths, coarse      50ms delay_p99  ns-3  3.16e-05  Python  3.16e-05  diff +0.0%  PASS
+  C2 bursts, E3 interleaver depths, coarse     600ms delay_p99  ns-3  3.16e-05  Python  3.16e-05  diff +0.0%  PASS
+  C2 bursts, E3 interleaver depths, coarse       1ms delay_p99  ns-3      none  Python  5.48e-03  FAIL
+  C2 bursts, E3 interleaver depths, coarse      50ms delay_p99  ns-3  3.16e-04  Python  3.16e-04  diff +0.0%  PASS
+  C2 bursts, E3 interleaver depths, coarse     600ms delay_p99  ns-3  3.16e-04  Python  3.16e-04  diff +0.0%  PASS
+
+Point metrics (all matched points):
+  goodput     median |diff| 0.11%, 95th pct 1.12%, max 15.69% over 879 points
+  delay_mean  median |diff| 0.01%, 95th pct 0.54%, max 5.13% over 681 points
+  delay_p99   median |diff| 0.00%, 95th pct 6.92%, max 40.00% over 681 points
+  goodput points off by > 2 % (goodput > 0.1 Mbps): 2
+  loss |diff| max 0.0075
+
+GATE: 44/45 crossovers within 15% -> PASS with explained deviations
+  explained: C2 bursts, E3 interleaver depths, coarse, RTT 1ms, p99 delay. Python uses the mean interleaver latency for every frame; ns-3 simulates each frame's own wait (up to a full group), so interleaved FEC's tail delay is higher in ns-3 and this crossover moves or disappears.

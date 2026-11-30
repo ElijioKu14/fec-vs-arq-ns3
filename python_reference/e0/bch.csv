@@ -1,0 +1,5 @@
+section,test,detail,expected,observed,passed
+bch,BCH <= 2 errors,"exhaustive: all 2,016 1- and 2-bit patterns (galois decoder)",2016/2016 corrected,2016/2016,True
+bch,BCH 3 errors,"20,000 random 3-bit patterns",never decoded correctly,"10,464 detected failures, 9,536 silent miscorrections (48%), 0 correct",True
+bch,BCH fast path,"syndrome-table decoder vs. galois on the same 20,000 patterns",identical outputs and failure flags,identical,True
+bch,BCH fast path,"5,000 random 4-11-bit patterns (all-zero codeword)",identical to galois,identical,True

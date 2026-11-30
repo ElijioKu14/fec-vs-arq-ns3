@@ -1,0 +1,9 @@
+section,test,detail,expected,observed,passed
+theory,FER vs closed form,"M0, p = 0.0001: 1-(1-p)^1784 = 0.16340",|z| < 3.0,"sim 0.16597, z = +1.44",True
+theory,FER vs closed form,"M1 Hamming, p = 0.01: 0.59617",|z| < 3.0,"sim 0.59668, z = +0.10",True
+theory,FER vs closed form,"M1 Hamming, p = 0.003: 0.08007",|z| < 3.0,"sim 0.08008, z = +0.00",True
+theory,FER vs closed form,"M1 Hamming, p = 0.001: 0.00929",|z| < 3.0,"sim 0.00899, z = -2.52",True
+theory,FER vs closed form,"M2 BCH, p = 0.01: 0.59442",|z| < 3.0,"sim 0.59570, z = +0.26",True
+theory,FER vs closed form,"M2 BCH, p = 0.003: 0.03229",|z| < 3.0,"sim 0.03229, z = +0.01",True
+theory,FER vs closed form,"M3 RS, p = 0.01: 0.76918",|z| < 3.0,"sim 0.77139, z = +0.53",True
+theory,FER vs closed form,"M3 RS, p = 0.005: 0.02497",|z| < 3.0,"sim 0.02471, z = -0.69",True

@@ -1,0 +1,7 @@
+section,test,detail,expected,observed,passed
+e5,E5 fast == full,"none: 200 frames of real float32 values, p = 1e-2",identical per-float bit damage,identical (2759 damaged floats),True
+e5,E5 fast == full,"bch_se: 200 frames of real float32 values, p = 1e-2",identical per-float bit damage,identical (2172 damaged floats),True
+e5,E5 fast == full,"bch_all: 200 frames of real float32 values, p = 1e-2",identical per-float bit damage,identical (246 damaged floats),True
+e5,E5 fast == full,"uep_9_23: 200 frames of real float32 values, p = 1e-2",identical per-float bit damage,identical (242 damaged floats),True
+e5,E5 fast == full,"uep_8_24: 200 frames of real float32 values, p = 1e-2",identical per-float bit damage,identical (233 damaged floats),True
+e5,E5 fast == full,"ham_all: 200 frames of real float32 values, p = 1e-2",identical per-float bit damage,identical (146 damaged floats),True

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+results*/.done/
+bin/
+ns-3.48-src.tar.gz

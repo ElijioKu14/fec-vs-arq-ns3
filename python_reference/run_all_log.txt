@@ -1,0 +1,922 @@
+2026-11-12 09:42:20  stage e0:noerr
+[noerr]
+  [PASS] no errors | M0 No protection, depth 1 | expected: payload unchanged | observed: unchanged
+  [PASS] no errors | M1 Hamming (7,4), depth 1 | expected: payload unchanged | observed: unchanged
+  [PASS] no errors | M1 Hamming (7,4), depth 4 | expected: payload unchanged | observed: unchanged
+  [PASS] no errors | M1 Hamming (7,4), depth 16 | expected: payload unchanged | observed: unchanged
+  [PASS] no errors | M1 Hamming (7,4), depth 64 | expected: payload unchanged | observed: unchanged
+  [PASS] no errors | M2 BCH (63,51), depth 1 | expected: payload unchanged | observed: unchanged
+  [PASS] no errors | M2 BCH (63,51), depth 4 | expected: payload unchanged | observed: unchanged
+  [PASS] no errors | M2 BCH (63,51), depth 16 | expected: payload unchanged | observed: unchanged
+  [PASS] no errors | M2 BCH (63,51), depth 64 | expected: payload unchanged | observed: unchanged
+  [PASS] no errors | M3 Reed-Solomon (255,223), depth 1 | expected: payload unchanged | observed: unchanged
+  [PASS] no errors | M3 Reed-Solomon (255,223), depth 4 | expected: payload unchanged | observed: unchanged
+  [PASS] no errors | M3 Reed-Solomon (255,223), depth 16 | expected: payload unchanged | observed: unchanged
+  [PASS] no errors | M3 Reed-Solomon (255,223), depth 64 | expected: payload unchanged | observed: unchanged
+  [PASS] no errors | CRC-32 attach -> check -> strip | expected: all pass, payload unchanged | observed: 64/64 pass
+summary: 14/14 checks pass (17 s)
+2026-11-12 09:42:38    e0:noerr done
+2026-11-12 09:42:38  stage e0:hamming
+[hamming]
+  [PASS] Hamming single-bit | exhaustive: 16 messages x 7 positions | expected: 112/112 corrected | observed: 112/112
+  [PASS] Hamming single-bit | 10,000 frames, 1 error in each of 446 codewords | expected: 10000/10000 correct | observed: 10000/10000
+  [PASS] Hamming double-bit | exhaustive: 16 messages x 21 pairs | expected: fails (perfect code: always miscorrects) | observed: 336/336 decoded wrongly
+  [PASS] Hamming fast path | lookup table vs. syndrome decoder, all 128 error patterns | expected: identical | observed: identical
+summary: 4/4 checks pass (1 s)
+2026-11-12 09:42:40    e0:hamming done
+2026-11-12 09:42:40  stage e0:crc
+[crc]
+  [PASS] CRC-32 single-bit | exhaustive, all 1816 positions (real frames) | expected: 1816/1816 detected | observed: 1816/1816
+  [PASS] CRC-32 double-bit | exhaustive via linearity, all 1,648,020 pairs (distinct nonzero syndromes) | expected: 1,648,020/1,648,020 detected | observed: 1648020
+  [PASS] CRC-32 double-bit | 20,000 random pairs on real random frames | expected: all detected | observed: 20000/20000
+  [PASS] CRC-32 random patterns | 250,000 bursts <= 32 | expected: 0 undetected | observed: 0 undetected
+  [PASS] CRC-32 random patterns | 250,000 bursts 33-256 | expected: 0 undetected | observed: 0 undetected
+  [PASS] CRC-32 random patterns | 250,000 weight 3-20 | expected: 0 undetected (2^-32 per pattern) | observed: 0 undetected
+  [PASS] CRC-32 random patterns | 250,000 dense (weight ~ n/2) | expected: 0 undetected (2^-32 per pattern) | observed: 0 undetected
+  [PASS] CRC-32 random patterns | 10^6 patterns in total | expected: 0 undetected | observed: 0
+summary: 8/8 checks pass (40 s)
+2026-11-12 09:43:21    e0:crc done
+2026-11-12 09:43:21  stage e0:channel
+[channel]
+  [PASS] channel C1 BER | p = 1e-06, 39,981 errors | expected: within 5% | observed: -0.05%
+  [PASS] channel C1 BER | p = 1e-05, 40,176 errors | expected: within 5% | observed: +0.44%
+  [PASS] channel C1 BER | p = 0.0001, 39,855 errors | expected: within 5% | observed: -0.36%
+  [PASS] channel C1 BER | p = 0.001, 39,901 errors | expected: within 5% | observed: -0.25%
+  [PASS] channel C1 BER | p = 0.003, 40,081 errors | expected: within 5% | observed: +0.20%
+  [PASS] channel C1 BER | p = 0.01, 39,856 errors | expected: within 5% | observed: -0.36%
+  [PASS] channel C2 BER + burst | p = 1e-06, L = 4, 40,581 errors, 20,190 bursts | expected: both within 5% | observed: BER +1.45%, burst -0.25%
+  [PASS] channel C2 BER + burst | p = 1e-05, L = 4, 40,018 errors, 20,047 bursts | expected: both within 5% | observed: BER +0.05%, burst +0.07%
+  [PASS] channel C2 BER + burst | p = 0.0001, L = 4, 39,586 errors, 19,778 bursts | expected: both within 5% | observed: BER -1.04%, burst -0.27%
+  [PASS] channel C2 BER + burst | p = 0.001, L = 4, 40,187 errors, 20,062 bursts | expected: both within 5% | observed: BER +0.47%, burst +0.44%
+  [PASS] channel C2 BER + burst | p = 0.003, L = 4, 39,616 errors, 19,877 bursts | expected: both within 5% | observed: BER -0.96%, burst -0.54%
+  [PASS] channel C2 BER + burst | p = 0.01, L = 4, 39,748 errors, 19,908 bursts | expected: both within 5% | observed: BER -0.63%, burst -0.16%
+  [PASS] channel C2 BER + burst | p = 1e-06, L = 16, 158,422 errors, 19,995 bursts | expected: both within 5% | observed: BER -0.99%, burst -0.81%
+  [PASS] channel C2 BER + burst | p = 1e-05, L = 16, 161,857 errors, 19,886 bursts | expected: both within 5% | observed: BER +1.16%, burst +1.81%
+  [PASS] channel C2 BER + burst | p = 0.0001, L = 16, 162,175 errors, 19,979 bursts | expected: both within 5% | observed: BER +1.36%, burst +1.28%
+  [PASS] channel C2 BER + burst | p = 0.001, L = 16, 159,424 errors, 20,024 bursts | expected: both within 5% | observed: BER -0.36%, burst -0.51%
+  [PASS] channel C2 BER + burst | p = 0.003, L = 16, 161,521 errors, 20,163 bursts | expected: both within 5% | observed: BER +0.95%, burst +0.16%
+  [PASS] channel C2 BER + burst | p = 0.01, L = 16, 161,738 errors, 20,186 bursts | expected: both within 5% | observed: BER +1.09%, burst -0.10%
+  [PASS] channel C2 BER + burst | p = 1e-06, L = 64, 641,540 errors, 20,105 bursts | expected: both within 5% | observed: BER +0.24%, burst -0.17%
+  [PASS] channel C2 BER + burst | p = 1e-05, L = 64, 643,028 errors, 19,997 bursts | expected: both within 5% | observed: BER +0.47%, burst +0.50%
+  [PASS] channel C2 BER + burst | p = 0.0001, L = 64, 636,185 errors, 19,972 bursts | expected: both within 5% | observed: BER -0.60%, burst -0.44%
+  [PASS] channel C2 BER + burst | p = 0.001, L = 64, 649,738 errors, 20,100 bursts | expected: both within 5% | observed: BER +1.52%, burst +0.97%
+  [PASS] channel C2 BER + burst | p = 0.003, L = 64, 635,682 errors, 19,736 bursts | expected: both within 5% | observed: BER -0.67%, burst +0.68%
+  [PASS] channel C2 BER + burst | p = 0.01, L = 64, 641,586 errors, 20,155 bursts | expected: both within 5% | observed: BER +0.25%, burst -0.58%
+  [PASS] channel streaming | C2 p = 1e-3, L = 16, 12 consecutive calls of random length | expected: within 5% | observed: +0.06%
+summary: 25/25 checks pass (1 s)
+2026-11-12 09:43:22    e0:channel done
+2026-11-12 09:43:22  stage e0:interleaver
+[interleaver]
+  [PASS] interleaver round trip | Hamming (7,4), depth 1 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | Hamming (7,4), depth 4 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | Hamming (7,4), depth 16 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | Hamming (7,4), depth 64 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | BCH (63,51), depth 1 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | BCH (63,51), depth 4 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | BCH (63,51), depth 16 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | BCH (63,51), depth 64 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | Reed-Solomon (255,223), depth 1 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | Reed-Solomon (255,223), depth 4 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | Reed-Solomon (255,223), depth 16 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | Reed-Solomon (255,223), depth 64 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | Hybrid ARQ: RS(255,227) + CRC-32, depth 1 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | Hybrid ARQ: RS(255,227) + CRC-32, depth 4 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | Hybrid ARQ: RS(255,227) + CRC-32, depth 16 | expected: original order restored | observed: restored
+  [PASS] interleaver round trip | Hybrid ARQ: RS(255,227) + CRC-32, depth 64 | expected: original order restored | observed: restored
+  [PASS] interleaver + Hamming | solid burst of length 4 at ~300 positions, depth 4 | expected: all frames correct | observed: all correct
+  [PASS] interleaver + Hamming | solid burst of length 16 at ~300 positions, depth 16 | expected: all frames correct | observed: all correct
+  [PASS] interleaver + Hamming | solid burst of length 64 at ~300 positions, depth 64 | expected: all frames correct | observed: all correct
+summary: 19/19 checks pass (0 s)
+2026-11-12 09:43:22    e0:interleaver done
+2026-11-12 09:43:22  stage e0:theory
+[theory]
+  [PASS] FER vs closed form | M0, p = 0.0001: 1-(1-p)^1784 = 0.16340 | expected: |z| < 3.0 | observed: sim 0.16597, z = +1.44
+  [PASS] FER vs closed form | M1 Hamming, p = 0.01: 0.59617 | expected: |z| < 3.0 | observed: sim 0.59668, z = +0.10
+  [PASS] FER vs closed form | M1 Hamming, p = 0.003: 0.08007 | expected: |z| < 3.0 | observed: sim 0.08008, z = +0.00
+  [PASS] FER vs closed form | M1 Hamming, p = 0.001: 0.00929 | expected: |z| < 3.0 | observed: sim 0.00899, z = -2.52
+  [PASS] FER vs closed form | M2 BCH, p = 0.01: 0.59442 | expected: |z| < 3.0 | observed: sim 0.59570, z = +0.26
+  [PASS] FER vs closed form | M2 BCH, p = 0.003: 0.03229 | expected: |z| < 3.0 | observed: sim 0.03229, z = +0.01
+  [PASS] FER vs closed form | M3 RS, p = 0.01: 0.76918 | expected: |z| < 3.0 | observed: sim 0.77139, z = +0.53
+  [PASS] FER vs closed form | M3 RS, p = 0.005: 0.02497 | expected: |z| < 3.0 | observed: sim 0.02471, z = -0.69
+summary: 8/8 checks pass (8 s)
+2026-11-12 09:43:32    e0:theory done
+2026-11-12 09:43:32  stage e0:bch
+[bch]
+  [PASS] BCH <= 2 errors | exhaustive: all 2,016 1- and 2-bit patterns (galois decoder) | expected: 2016/2016 corrected | observed: 2016/2016
+  [PASS] BCH 3 errors | 20,000 random 3-bit patterns | expected: never decoded correctly | observed: 10,464 detected failures, 9,536 silent miscorrections (48%), 0 correct
+  [PASS] BCH fast path | syndrome-table decoder vs. galois on the same 20,000 patterns | expected: identical outputs and failure flags | observed: identical
+  [PASS] BCH fast path | 5,000 random 4-11-bit patterns (all-zero codeword) | expected: identical to galois | observed: identical
+summary: 4/4 checks pass (17 s)
+2026-11-12 09:43:50    e0:bch done
+2026-11-12 09:43:50  stage e0:rs
+[rs]
+  [PASS] RS <= 16 byte errors | 4,800 random patterns, 1-16 byte errors (300 each) | expected: 4800/4800 corrected | observed: 4800/4800
+  [PASS] RS burst | solid 121-bit burst (<= 16 bytes) at every one of 1,920 positions | expected: all corrected | observed: 1920/1920
+  [PASS] RS 17 byte errors | 2,000 random patterns | expected: all detected, 0 miscorrections | observed: 2000 detected, 0 miscorrected
+summary: 3/3 checks pass (18 s)
+2026-11-12 09:44:09    e0:rs done
+2026-11-12 09:44:09  stage e0:fastpath
+[fastpath]
+  [PASS] fast path == full path | M0 C1 p=0.01 L=0 depth 1, 200 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (200 bad frames)
+  [PASS] fast path == full path | M0 C1 p=0.003 L=0 depth 1, 200 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (199 bad frames)
+  [PASS] fast path == full path | M0 C2 p=0.01 L=16 depth 1, 200 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (180 bad frames)
+  [PASS] fast path == full path | M0 C2 p=0.003 L=64 depth 1, 200 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (45 bad frames)
+  [PASS] fast path == full path | M1 C1 p=0.01 L=0 depth 1, 200 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (125 bad frames)
+  [PASS] fast path == full path | M1 C1 p=0.003 L=0 depth 1, 200 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (11 bad frames)
+  [PASS] fast path == full path | M1 C2 p=0.01 L=16 depth 1, 200 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (193 bad frames)
+  [PASS] fast path == full path | M1 C2 p=0.01 L=16 depth 4, 200 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (186 bad frames)
+  [PASS] fast path == full path | M1 C2 p=0.01 L=16 depth 16, 200 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (143 bad frames)
+  [PASS] fast path == full path | M1 C2 p=0.01 L=16 depth 64, 192 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (57 bad frames)
+  [PASS] fast path == full path | M1 C2 p=0.003 L=64 depth 1, 200 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (39 bad frames)
+  [PASS] fast path == full path | M1 C2 p=0.003 L=64 depth 4, 200 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (45 bad frames)
+  [PASS] fast path == full path | M1 C2 p=0.003 L=64 depth 16, 200 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (39 bad frames)
+  [PASS] fast path == full path | M1 C2 p=0.003 L=64 depth 64, 192 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (19 bad frames)
+  [PASS] fast path == full path | M2 C1 p=0.01 L=0 depth 1, 40 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (23 bad frames)
+  [PASS] fast path == full path | M2 C1 p=0.003 L=0 depth 1, 40 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (1 bad frames)
+  [PASS] fast path == full path | M2 C2 p=0.01 L=16 depth 1, 40 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (33 bad frames)
+  [PASS] fast path == full path | M2 C2 p=0.01 L=16 depth 4, 40 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (33 bad frames)
+  [PASS] fast path == full path | M2 C2 p=0.01 L=16 depth 16, 32 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (20 bad frames)
+  [PASS] fast path == full path | M2 C2 p=0.01 L=16 depth 64, 64 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (16 bad frames)
+  [PASS] fast path == full path | M2 C2 p=0.003 L=64 depth 1, 40 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (12 bad frames)
+  [PASS] fast path == full path | M2 C2 p=0.003 L=64 depth 4, 40 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (6 bad frames)
+  [PASS] fast path == full path | M2 C2 p=0.003 L=64 depth 16, 32 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (2 bad frames)
+  [PASS] fast path == full path | M2 C2 p=0.003 L=64 depth 64, 64 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (5 bad frames)
+  [PASS] fast path == full path | M3 C1 p=0.01 L=0 depth 1, 40 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (32 bad frames)
+  [PASS] fast path == full path | M3 C1 p=0.003 L=0 depth 1, 40 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (0 bad frames)
+  [PASS] fast path == full path | M3 C2 p=0.01 L=16 depth 1, 40 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (0 bad frames)
+  [PASS] fast path == full path | M3 C2 p=0.01 L=16 depth 4, 40 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (0 bad frames)
+  [PASS] fast path == full path | M3 C2 p=0.01 L=16 depth 16, 32 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (0 bad frames)
+  [PASS] fast path == full path | M3 C2 p=0.01 L=16 depth 64, 64 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (0 bad frames)
+  [PASS] fast path == full path | M3 C2 p=0.003 L=64 depth 1, 40 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (0 bad frames)
+  [PASS] fast path == full path | M3 C2 p=0.003 L=64 depth 4, 40 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (0 bad frames)
+  [PASS] fast path == full path | M3 C2 p=0.003 L=64 depth 16, 32 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (0 bad frames)
+  [PASS] fast path == full path | M3 C2 p=0.003 L=64 depth 64, 64 frames | expected: identical residual errors in every frame (fast, fast-exact and full) | observed: identical (0 bad frames)
+  (34 cases, 1664 bad frames compared)
+summary: 34/34 checks pass (20 s)
+2026-11-12 09:44:29    e0:fastpath done
+2026-11-12 09:44:29  budget used; next stage: e0:delay
+2026-11-12 09:45:03  stage e0:delay
+[delay]
+  [PASS] delay | frame time, CRC frame 1,816 bits | expected: 0.1816 ms | observed: 0.1816 ms
+  [PASS] delay | frame time, RS frame 2,040 bits | expected: 0.2040 ms | observed: 0.2040 ms
+  [PASS] delay | interleaver latency RS depth 16 = 23 codeword times | expected: 4.692 ms | observed: 4.6920 ms
+  [PASS] delay | interleaver latency depth 1 | expected: 0 | observed: 0.0
+  [PASS] delay | attempt delay n = 3, RTT 50 ms | expected: 3*0.1816 + 2*50 + 25 = 125.5448 ms | observed: 125.5448 ms
+  [PASS] delay | FEC RS depth 16, RTT 600 ms, no errors | expected: delay 0.204 + 4.692 + 300 = 304.896 ms; 8.7451 Mbps | observed: 304.896 ms; 8.7451 Mbps
+  [PASS] delay | SR goodput, clean link | expected: 1784 / 0.1816 ms = 9.8238 Mbps | observed: 9.8238 Mbps
+  [PASS] delay | SW goodput, clean link, RTT 1 ms | expected: 1784 / 1.1816 ms = 1.5098 Mbps | observed: 1.5098 Mbps
+  [PASS] delay | SR mean delay: 90 frames on attempt 1, 10 on attempt 2, RTT 50 ms | expected: 30.19976 ms | observed: 30.19976 ms; goodput 8.9307
+  [PASS] delay | p99: 2 % vs 1 % of frames need a resend (RTT 50 ms) | expected: 75.3632 ms vs 25.1816 ms | observed: 75.3632 vs 25.1816 ms
+  [PASS] delay | all frames dropped | expected: goodput 0, loss 1, mean NaN, p99 inf | observed: 0.0, 1.0, nan, inf
+  [PASS] delay | Hybrid ARQ n = 2, depth 16, RTT 50 ms | expected: 84.7920 ms | observed: 84.7920 ms
+  [PASS] delay | FEC with 2 % frame loss | expected: mean NaN, p99 inf (loss-aware) | observed: nan, inf
+summary: 13/13 checks pass (0 s)
+2026-11-12 09:45:04    e0:delay done
+2026-11-12 09:45:04  stage e0:arq
+[arq]
+  [PASS] attempt counter | 200,000 slots, success rate 0.9, fed in 41 random chunks | expected: identical to naive loop | observed: identical
+  [PASS] attempt counter | 200,000 slots, success rate 0.5, fed in 41 random chunks | expected: identical to naive loop | observed: identical
+  [PASS] attempt counter | 200,000 slots, success rate 0.05, fed in 41 random chunks | expected: identical to naive loop | observed: identical
+  [PASS] CRC slot outcomes | 4,000 burst-channel frames (p=1e-2, L=16) vs. real random-payload frames | expected: identical accept/reject | observed: identical, 3592 rejected
+  [PASS] CRC undetectable patterns | 40 injected zero-syndrome patterns | expected: all found, and real CRC passes them | observed: 40 found by slot model, 40 pass real CRC
+  [PASS] ARQ vs closed form | p = 0.001, 200,000 frames: mean transmissions 4.66400, drop rate 0.242 | expected: |z| < 3.0 | observed: 4.66510 (z = +0.18); 0.242 (z = -0.42)
+  [PASS] ARQ vs closed form | p = 0.0001, 2,000,000 frames: mean transmissions 1.19914, drop rate 5.79e-07 | expected: |z| < 3.0 | observed: 1.19938 (z = +0.69); 5e-07 (z = -0.15)
+summary: 7/7 checks pass (1 s)
+2026-11-12 09:45:06    e0:arq done
+2026-11-12 09:45:06  stage e0:hybrid
+[hybrid]
+  [PASS] RS(255,227) <= 14 byte errors | 4,200 random patterns | expected: all corrected | observed: 4200/4200
+  [PASS] RS(255,227) 15 byte errors | 2,000 random patterns | expected: all detected | observed: 2000/2000
+  [PASS] Hybrid slots == full decode | C1 p=0.01 L=0 depth 1, 160 codewords | expected: identical accept/resend | observed: identical (141 resends)
+  [PASS] Hybrid slots == full decode | C2 p=0.01 L=16 depth 1, 160 codewords | expected: identical accept/resend | observed: identical (6 resends)
+  [PASS] Hybrid slots == full decode | C2 p=0.01 L=4 depth 16, 160 codewords | expected: identical accept/resend | observed: identical (19 resends)
+  [PASS] Hybrid slots == full decode | C2 p=0.01 L=64 depth 16, 160 codewords | expected: identical accept/resend | observed: identical (0 resends)
+summary: 6/6 checks pass (18 s)
+2026-11-12 09:45:25    e0:hybrid done
+2026-11-12 09:45:25  stage e0:e5
+[e5]
+  [PASS] E5 fast == full | none: 200 frames of real float32 values, p = 1e-2 | expected: identical per-float bit damage | observed: identical (2759 damaged floats)
+  [PASS] E5 fast == full | bch_se: 200 frames of real float32 values, p = 1e-2 | expected: identical per-float bit damage | observed: identical (2172 damaged floats)
+  [PASS] E5 fast == full | bch_all: 200 frames of real float32 values, p = 1e-2 | expected: identical per-float bit damage | observed: identical (246 damaged floats)
+  [PASS] E5 fast == full | uep_9_23: 200 frames of real float32 values, p = 1e-2 | expected: identical per-float bit damage | observed: identical (242 damaged floats)
+  [PASS] E5 fast == full | uep_8_24: 200 frames of real float32 values, p = 1e-2 | expected: identical per-float bit damage | observed: identical (233 damaged floats)
+  [PASS] E5 fast == full | ham_all: 200 frames of real float32 values, p = 1e-2 | expected: identical per-float bit damage | observed: identical (146 damaged floats)
+summary: 6/6 checks pass (13 s)
+2026-11-12 09:45:39    e0:e5 done
+2026-11-12 09:45:39  stage e0:combine
+2026-11-12 09:45:39  E0 summary: 151/151 checks pass
+2026-11-12 09:45:39    e0:combine done
+2026-11-12 09:45:39  stage e1
+480 runs, 0 already done, 480 to run
+  50/480 runs, 0 s
+  100/480 runs, 0 s
+  150/480 runs, 0 s
+  200/480 runs, 8 s
+  250/480 runs, 10 s
+  300/480 runs, 15 s
+  350/480 runs, 23 s
+  400/480 runs, 34 s
+  450/480 runs, 35 s
+  480/480 runs, 35 s
+2026-11-12 09:46:15    e1 done
+2026-11-12 09:46:15  stage e2
+4680 runs, 0 already done, 4680 to run
+  50/4680 runs, 7 s
+  100/4680 runs, 7 s
+  150/4680 runs, 7 s
+  200/4680 runs, 7 s
+  250/4680 runs, 8 s
+  300/4680 runs, 8 s
+  350/4680 runs, 8 s
+  400/4680 runs, 9 s
+  450/4680 runs, 9 s
+  500/4680 runs, 10 s
+  550/4680 runs, 10 s
+  600/4680 runs, 11 s
+  650/4680 runs, 13 s
+  700/4680 runs, 14 s
+  750/4680 runs, 15 s
+  800/4680 runs, 17 s
+  850/4680 runs, 23 s
+  900/4680 runs, 28 s
+  time budget reached after 904/4680 runs; rerun to resume
+2026-11-12 09:46:44    e2: time budget used, continues next step
+2026-11-12 09:50:43  stage e2
+4680 runs, 904 already done, 3776 to run
+  50/3776 runs, 12 s
+  100/3776 runs, 18 s
+  150/3776 runs, 24 s
+  200/3776 runs, 39 s
+  250/3776 runs, 51 s
+  300/3776 runs, 64 s
+  350/3776 runs, 78 s
+  400/3776 runs, 92 s
+  450/3776 runs, 93 s
+  500/3776 runs, 94 s
+  550/3776 runs, 95 s
+  600/3776 runs, 96 s
+  650/3776 runs, 97 s
+  700/3776 runs, 97 s
+  750/3776 runs, 98 s
+  800/3776 runs, 98 s
+  850/3776 runs, 98 s
+  900/3776 runs, 99 s
+  950/3776 runs, 99 s
+  1000/3776 runs, 99 s
+  1050/3776 runs, 100 s
+  1100/3776 runs, 100 s
+  1150/3776 runs, 101 s
+  1200/3776 runs, 101 s
+  1250/3776 runs, 102 s
+  1300/3776 runs, 103 s
+  1350/3776 runs, 104 s
+  1400/3776 runs, 104 s
+  1450/3776 runs, 106 s
+  1500/3776 runs, 110 s
+  1550/3776 runs, 113 s
+  1600/3776 runs, 117 s
+  1650/3776 runs, 120 s
+  time budget reached after 1652/3776 runs; rerun to resume
+2026-11-12 09:52:43    e2: time budget used, continues next step
+2026-11-12 09:53:59  stage e2
+4680 runs, 2556 already done, 2124 to run
+  50/2124 runs, 10 s
+  100/2124 runs, 19 s
+  150/2124 runs, 27 s
+  200/2124 runs, 35 s
+  250/2124 runs, 43 s
+  300/2124 runs, 51 s
+  350/2124 runs, 58 s
+  400/2124 runs, 64 s
+  450/2124 runs, 70 s
+  500/2124 runs, 76 s
+  550/2124 runs, 83 s
+  600/2124 runs, 85 s
+  650/2124 runs, 85 s
+  700/2124 runs, 85 s
+  750/2124 runs, 86 s
+  800/2124 runs, 86 s
+  850/2124 runs, 87 s
+  900/2124 runs, 87 s
+  950/2124 runs, 87 s
+  1000/2124 runs, 88 s
+  1050/2124 runs, 88 s
+  1100/2124 runs, 89 s
+  1150/2124 runs, 89 s
+  1200/2124 runs, 90 s
+  1250/2124 runs, 91 s
+  1300/2124 runs, 92 s
+  1350/2124 runs, 92 s
+  1400/2124 runs, 95 s
+  1450/2124 runs, 97 s
+  1500/2124 runs, 100 s
+  1550/2124 runs, 102 s
+  1600/2124 runs, 105 s
+  1650/2124 runs, 109 s
+  1700/2124 runs, 114 s
+  1750/2124 runs, 119 s
+  time budget reached after 1759/2124 runs; rerun to resume
+2026-11-12 09:56:01    e2: time budget used, continues next step
+2026-11-12 09:56:22  stage e2
+4680 runs, 4315 already done, 365 to run
+  50/365 runs, 11 s
+  100/365 runs, 17 s
+  150/365 runs, 25 s
+  200/365 runs, 36 s
+  250/365 runs, 45 s
+  300/365 runs, 57 s
+  350/365 runs, 65 s
+  365/365 runs, 72 s
+2026-11-12 09:57:34    e2 done
+2026-11-12 09:57:34  stage e3
+2760 runs, 0 already done, 2760 to run
+  50/2760 runs, 1 s
+  100/2760 runs, 1 s
+  150/2760 runs, 2 s
+  200/2760 runs, 2 s
+  250/2760 runs, 11 s
+  300/2760 runs, 12 s
+  350/2760 runs, 18 s
+  400/2760 runs, 23 s
+  450/2760 runs, 37 s
+  time budget reached after 499/2760 runs; rerun to resume
+2026-11-12 09:58:23    e3: time budget used, continues next step
+2026-11-12 09:58:52  stage e3
+2760 runs, 499 already done, 2261 to run
+  50/2261 runs, 7 s
+  100/2261 runs, 8 s
+  150/2261 runs, 8 s
+  200/2261 runs, 9 s
+  250/2261 runs, 9 s
+  300/2261 runs, 10 s
+  350/2261 runs, 10 s
+  400/2261 runs, 12 s
+  450/2261 runs, 13 s
+  500/2261 runs, 19 s
+  550/2261 runs, 25 s
+  600/2261 runs, 34 s
+  650/2261 runs, 50 s
+  700/2261 runs, 67 s
+  750/2261 runs, 94 s
+  time budget reached after 796/2261 runs; rerun to resume
+2026-11-12 10:00:54    e3: time budget used, continues next step
+2026-11-12 10:01:14  stage e3
+2760 runs, 1295 already done, 1465 to run
+  50/1465 runs, 23 s
+  100/1465 runs, 23 s
+  150/1465 runs, 24 s
+  200/1465 runs, 24 s
+  250/1465 runs, 24 s
+  300/1465 runs, 25 s
+  350/1465 runs, 26 s
+  400/1465 runs, 29 s
+  450/1465 runs, 35 s
+  500/1465 runs, 40 s
+  550/1465 runs, 51 s
+  600/1465 runs, 63 s
+  650/1465 runs, 80 s
+  700/1465 runs, 103 s
+  time budget reached after 735/1465 runs; rerun to resume
+2026-11-12 10:03:16    e3: time budget used, continues next step
+2026-11-12 10:03:41  stage e3
+2760 runs, 2030 already done, 730 to run
+  50/730 runs, 9 s
+  100/730 runs, 10 s
+  150/730 runs, 10 s
+  200/730 runs, 11 s
+  250/730 runs, 13 s
+  300/730 runs, 15 s
+  350/730 runs, 15 s
+  400/730 runs, 18 s
+  450/730 runs, 22 s
+  500/730 runs, 29 s
+  550/730 runs, 41 s
+  600/730 runs, 52 s
+  650/730 runs, 73 s
+  700/730 runs, 95 s
+  730/730 runs, 109 s
+2026-11-12 10:05:31    e3 done
+2026-11-12 10:05:31  stage e3fine
+10560 runs, 0 already done, 10560 to run
+  50/10560 runs, 1 s
+  100/10560 runs, 1 s
+  150/10560 runs, 1 s
+  200/10560 runs, 1 s
+  250/10560 runs, 2 s
+  300/10560 runs, 2 s
+  350/10560 runs, 2 s
+  400/10560 runs, 2 s
+  450/10560 runs, 2 s
+  500/10560 runs, 3 s
+  550/10560 runs, 3 s
+  600/10560 runs, 4 s
+  650/10560 runs, 4 s
+  700/10560 runs, 4 s
+  750/10560 runs, 5 s
+  800/10560 runs, 5 s
+  850/10560 runs, 5 s
+  900/10560 runs, 6 s
+  950/10560 runs, 6 s
+  1000/10560 runs, 7 s
+  1050/10560 runs, 8 s
+  time budget reached after 1085/10560 runs; rerun to resume
+2026-11-12 10:05:45    e3fine: time budget used, continues next step
+2026-11-12 10:06:37  stage e3fine
+10560 runs, 1085 already done, 9475 to run
+  50/9475 runs, 8 s
+  100/9475 runs, 8 s
+  150/9475 runs, 10 s
+  200/9475 runs, 11 s
+  250/9475 runs, 12 s
+  300/9475 runs, 14 s
+  350/9475 runs, 16 s
+  400/9475 runs, 18 s
+  450/9475 runs, 21 s
+  500/9475 runs, 24 s
+  550/9475 runs, 27 s
+  600/9475 runs, 30 s
+  650/9475 runs, 33 s
+  700/9475 runs, 37 s
+  750/9475 runs, 42 s
+  800/9475 runs, 46 s
+  850/9475 runs, 51 s
+  900/9475 runs, 57 s
+  950/9475 runs, 62 s
+  1000/9475 runs, 68 s
+  1050/9475 runs, 77 s
+  1100/9475 runs, 85 s
+  1150/9475 runs, 95 s
+  1200/9475 runs, 101 s
+  1250/9475 runs, 106 s
+  1300/9475 runs, 107 s
+  1350/9475 runs, 107 s
+  1400/9475 runs, 108 s
+  1450/9475 runs, 108 s
+  1500/9475 runs, 109 s
+  1550/9475 runs, 109 s
+  1600/9475 runs, 109 s
+  1650/9475 runs, 110 s
+  1700/9475 runs, 110 s
+  1750/9475 runs, 110 s
+  1800/9475 runs, 110 s
+  1850/9475 runs, 111 s
+  1900/9475 runs, 111 s
+  1950/9475 runs, 111 s
+  2000/9475 runs, 111 s
+  2050/9475 runs, 112 s
+  2100/9475 runs, 112 s
+  2150/9475 runs, 112 s
+  2200/9475 runs, 113 s
+  2250/9475 runs, 113 s
+  2300/9475 runs, 113 s
+  2350/9475 runs, 113 s
+  2400/9475 runs, 114 s
+  2450/9475 runs, 114 s
+  2500/9475 runs, 115 s
+  2550/9475 runs, 115 s
+  2600/9475 runs, 116 s
+  2650/9475 runs, 117 s
+  2700/9475 runs, 117 s
+  2750/9475 runs, 118 s
+  2800/9475 runs, 119 s
+  time budget reached after 2824/9475 runs; rerun to resume
+2026-11-12 10:08:38    e3fine: time budget used, continues next step
+2026-11-12 10:11:39  stage e3fine
+10560 runs, 3909 already done, 6651 to run
+  50/6651 runs, 8 s
+  100/6651 runs, 9 s
+  150/6651 runs, 12 s
+  200/6651 runs, 14 s
+  250/6651 runs, 16 s
+  300/6651 runs, 19 s
+  350/6651 runs, 23 s
+  400/6651 runs, 26 s
+  450/6651 runs, 30 s
+  500/6651 runs, 34 s
+  550/6651 runs, 39 s
+  600/6651 runs, 44 s
+  650/6651 runs, 50 s
+  700/6651 runs, 55 s
+  750/6651 runs, 60 s
+  800/6651 runs, 65 s
+  850/6651 runs, 71 s
+  900/6651 runs, 79 s
+  950/6651 runs, 87 s
+  1000/6651 runs, 97 s
+  1050/6651 runs, 109 s
+  time budget reached after 1089/6651 runs; rerun to resume
+2026-11-12 10:13:42    e3fine: time budget used, continues next step
+2026-11-12 10:14:45  stage e3fine
+10560 runs, 4998 already done, 5562 to run
+  50/5562 runs, 23 s
+  100/5562 runs, 39 s
+  150/5562 runs, 48 s
+  200/5562 runs, 49 s
+  250/5562 runs, 50 s
+  300/5562 runs, 51 s
+  350/5562 runs, 51 s
+  400/5562 runs, 51 s
+  450/5562 runs, 51 s
+  500/5562 runs, 51 s
+  550/5562 runs, 52 s
+  600/5562 runs, 52 s
+  650/5562 runs, 52 s
+  700/5562 runs, 52 s
+  750/5562 runs, 53 s
+  800/5562 runs, 53 s
+  850/5562 runs, 53 s
+  900/5562 runs, 53 s
+  950/5562 runs, 54 s
+  1000/5562 runs, 54 s
+  1050/5562 runs, 54 s
+  1100/5562 runs, 55 s
+  1150/5562 runs, 55 s
+  1200/5562 runs, 56 s
+  1250/5562 runs, 57 s
+  1300/5562 runs, 57 s
+  1350/5562 runs, 58 s
+  1400/5562 runs, 59 s
+  1450/5562 runs, 59 s
+  1500/5562 runs, 60 s
+  1550/5562 runs, 61 s
+  1600/5562 runs, 63 s
+  1650/5562 runs, 64 s
+  1700/5562 runs, 65 s
+  1750/5562 runs, 66 s
+  1800/5562 runs, 68 s
+  1850/5562 runs, 70 s
+  1900/5562 runs, 72 s
+  1950/5562 runs, 74 s
+  2000/5562 runs, 77 s
+  2050/5562 runs, 80 s
+  2100/5562 runs, 83 s
+  2150/5562 runs, 87 s
+  2200/5562 runs, 90 s
+  2250/5562 runs, 96 s
+  2300/5562 runs, 101 s
+  2350/5562 runs, 107 s
+  time budget reached after 2373/5562 runs; rerun to resume
+2026-11-12 10:16:36    e3fine: time budget used, continues next step
+2026-11-12 10:17:17  stage e3fine
+10560 runs, 7371 already done, 3189 to run
+  50/3189 runs, 14 s
+  100/3189 runs, 22 s
+  150/3189 runs, 28 s
+  200/3189 runs, 39 s
+  250/3189 runs, 48 s
+  300/3189 runs, 60 s
+  350/3189 runs, 74 s
+  400/3189 runs, 91 s
+  time budget reached after 447/3189 runs; rerun to resume
+2026-11-12 10:19:09    e3fine: time budget used, continues next step
+2026-11-12 10:21:38  stage e3fine
+10560 runs, 7818 already done, 2742 to run
+  50/2742 runs, 20 s
+  100/2742 runs, 28 s
+  150/2742 runs, 29 s
+  200/2742 runs, 29 s
+  250/2742 runs, 30 s
+  300/2742 runs, 30 s
+  350/2742 runs, 30 s
+  400/2742 runs, 31 s
+  450/2742 runs, 31 s
+  500/2742 runs, 32 s
+  550/2742 runs, 32 s
+  600/2742 runs, 33 s
+  650/2742 runs, 33 s
+  700/2742 runs, 34 s
+  750/2742 runs, 34 s
+  800/2742 runs, 35 s
+  850/2742 runs, 35 s
+  900/2742 runs, 36 s
+  950/2742 runs, 36 s
+  1000/2742 runs, 37 s
+  1050/2742 runs, 38 s
+  1100/2742 runs, 38 s
+  1150/2742 runs, 39 s
+  1200/2742 runs, 39 s
+  1250/2742 runs, 40 s
+  1300/2742 runs, 41 s
+  1350/2742 runs, 41 s
+  1400/2742 runs, 42 s
+  1450/2742 runs, 43 s
+  1500/2742 runs, 44 s
+  1550/2742 runs, 44 s
+  1600/2742 runs, 45 s
+  1650/2742 runs, 46 s
+  1700/2742 runs, 47 s
+  1750/2742 runs, 49 s
+  1800/2742 runs, 50 s
+  1850/2742 runs, 52 s
+  1900/2742 runs, 54 s
+  1950/2742 runs, 56 s
+  2000/2742 runs, 59 s
+  2050/2742 runs, 63 s
+  2100/2742 runs, 66 s
+  2150/2742 runs, 71 s
+  2200/2742 runs, 76 s
+  2250/2742 runs, 82 s
+  2300/2742 runs, 90 s
+  2350/2742 runs, 98 s
+  2400/2742 runs, 108 s
+  time budget reached after 2411/2742 runs; rerun to resume
+2026-11-12 10:23:29    e3fine: time budget used, continues next step
+2026-11-12 10:23:54  stage e3fine
+10560 runs, 10229 already done, 331 to run
+  50/331 runs, 20 s
+  100/331 runs, 34 s
+  150/331 runs, 53 s
+  200/331 runs, 71 s
+  250/331 runs, 91 s
+  300/331 runs, 97 s
+  331/331 runs, 101 s
+2026-11-12 10:25:36    e3fine done
+2026-11-12 10:25:36  stage e5
+E5: 600 runs to do
+  time budget reached after 27/600 runs; rerun to resume
+2026-11-12 10:25:47    e5: time budget used, continues next step
+2026-11-12 10:28:18  stage e5
+E5: 573 runs to do
+  50/573 runs, 18 s
+  100/573 runs, 42 s
+  150/573 runs, 62 s
+  200/573 runs, 81 s
+  250/573 runs, 88 s
+  300/573 runs, 92 s
+  350/573 runs, 95 s
+  400/573 runs, 96 s
+  450/573 runs, 97 s
+  500/573 runs, 98 s
+  550/573 runs, 98 s
+  573/573 runs, 99 s
+2026-11-12 10:29:57    e5 done
+2026-11-12 10:29:57  stage refine
+refine: 20 points
+7600 runs, 0 already done, 7600 to run
+  50/7600 runs, 0 s
+  100/7600 runs, 0 s
+  150/7600 runs, 0 s
+  200/7600 runs, 0 s
+  250/7600 runs, 0 s
+  300/7600 runs, 7 s
+  350/7600 runs, 7 s
+  400/7600 runs, 7 s
+  450/7600 runs, 7 s
+  500/7600 runs, 7 s
+  550/7600 runs, 7 s
+  600/7600 runs, 8 s
+  650/7600 runs, 8 s
+  700/7600 runs, 8 s
+  750/7600 runs, 8 s
+  800/7600 runs, 8 s
+  850/7600 runs, 8 s
+  900/7600 runs, 8 s
+  950/7600 runs, 8 s
+  1000/7600 runs, 8 s
+  1050/7600 runs, 8 s
+  1100/7600 runs, 8 s
+  1150/7600 runs, 8 s
+  1200/7600 runs, 9 s
+  1250/7600 runs, 9 s
+  1300/7600 runs, 9 s
+  1350/7600 runs, 9 s
+  1400/7600 runs, 10 s
+  1450/7600 runs, 10 s
+  1500/7600 runs, 10 s
+  1550/7600 runs, 10 s
+  1600/7600 runs, 11 s
+  1650/7600 runs, 11 s
+  time budget reached after 1685/7600 runs; rerun to resume
+2026-11-12 10:30:10    refine: time budget used, continues next step
+2026-11-12 10:32:40  stage refine
+refine: 20 points
+7600 runs, 1685 already done, 5915 to run
+  50/5915 runs, 7 s
+  100/5915 runs, 7 s
+  150/5915 runs, 7 s
+  200/5915 runs, 7 s
+  250/5915 runs, 8 s
+  300/5915 runs, 8 s
+  350/5915 runs, 8 s
+  400/5915 runs, 9 s
+  450/5915 runs, 9 s
+  500/5915 runs, 9 s
+  550/5915 runs, 10 s
+  600/5915 runs, 10 s
+  650/5915 runs, 11 s
+  700/5915 runs, 11 s
+  750/5915 runs, 11 s
+  800/5915 runs, 11 s
+  850/5915 runs, 12 s
+  900/5915 runs, 12 s
+  950/5915 runs, 12 s
+  1000/5915 runs, 13 s
+  1050/5915 runs, 13 s
+  1100/5915 runs, 13 s
+  1150/5915 runs, 14 s
+  1200/5915 runs, 14 s
+  1250/5915 runs, 15 s
+  1300/5915 runs, 15 s
+  1350/5915 runs, 16 s
+  1400/5915 runs, 16 s
+  1450/5915 runs, 16 s
+  1500/5915 runs, 16 s
+  1550/5915 runs, 17 s
+  1600/5915 runs, 17 s
+  1650/5915 runs, 17 s
+  1700/5915 runs, 18 s
+  1750/5915 runs, 18 s
+  1800/5915 runs, 20 s
+  1850/5915 runs, 22 s
+  1900/5915 runs, 24 s
+  1950/5915 runs, 25 s
+  2000/5915 runs, 27 s
+  2050/5915 runs, 29 s
+  2100/5915 runs, 31 s
+  2150/5915 runs, 32 s
+  2200/5915 runs, 33 s
+  2250/5915 runs, 35 s
+  2300/5915 runs, 36 s
+  2350/5915 runs, 38 s
+  2400/5915 runs, 40 s
+  2450/5915 runs, 41 s
+  2500/5915 runs, 43 s
+  2550/5915 runs, 45 s
+  2600/5915 runs, 46 s
+  2650/5915 runs, 48 s
+  2700/5915 runs, 49 s
+  2750/5915 runs, 51 s
+  2800/5915 runs, 53 s
+  2850/5915 runs, 54 s
+  2900/5915 runs, 58 s
+  2950/5915 runs, 64 s
+  3000/5915 runs, 69 s
+  3050/5915 runs, 75 s
+  3100/5915 runs, 80 s
+  3150/5915 runs, 86 s
+  3200/5915 runs, 92 s
+  3250/5915 runs, 97 s
+  time budget reached after 3268/5915 runs; rerun to resume
+2026-11-12 10:34:32    refine: time budget used, continues next step
+2026-11-12 10:37:05  stage refine
+refine: 20 points
+7600 runs, 4953 already done, 2647 to run
+  50/2647 runs, 26 s
+  100/2647 runs, 57 s
+  150/2647 runs, 88 s
+  time budget reached after 190/2647 runs; rerun to resume
+2026-11-12 10:38:56    refine: time budget used, continues next step
+2026-11-12 10:41:25  stage refine
+refine: 20 points
+7600 runs, 5143 already done, 2457 to run
+  50/2457 runs, 27 s
+  100/2457 runs, 52 s
+  150/2457 runs, 84 s
+  time budget reached after 191/2457 runs; rerun to resume
+2026-11-12 10:43:17    refine: time budget used, continues next step
+2026-11-12 10:45:55  stage refine
+refine: 20 points
+7600 runs, 5334 already done, 2266 to run
+  50/2266 runs, 28 s
+  100/2266 runs, 53 s
+  150/2266 runs, 80 s
+  200/2266 runs, 108 s
+  time budget reached after 207/2266 runs; rerun to resume
+2026-11-12 10:47:47    refine: time budget used, continues next step
+2026-11-12 10:50:01  stage refine
+refine: 20 points
+7600 runs, 5541 already done, 2059 to run
+  50/2059 runs, 31 s
+  100/2059 runs, 62 s
+  150/2059 runs, 90 s
+  time budget reached after 191/2059 runs; rerun to resume
+2026-11-12 10:51:53    refine: time budget used, continues next step
+2026-11-12 10:52:13  stage refine
+refine: 20 points
+7600 runs, 5732 already done, 1868 to run
+  50/1868 runs, 26 s
+  100/1868 runs, 54 s
+  150/1868 runs, 85 s
+  time budget reached after 195/1868 runs; rerun to resume
+2026-11-12 10:54:05    refine: time budget used, continues next step
+2026-11-12 10:55:40  stage refine
+refine: 20 points
+7600 runs, 5927 already done, 1673 to run
+  50/1673 runs, 27 s
+  100/1673 runs, 52 s
+  150/1673 runs, 78 s
+  time budget reached after 171/1673 runs; rerun to resume
+2026-11-12 10:57:33    refine: time budget used, continues next step
+2026-11-12 10:57:49  stage refine
+refine: 20 points
+7600 runs, 6098 already done, 1502 to run
+  50/1502 runs, 69 s
+  time budget reached after 86/1502 runs; rerun to resume
+2026-11-12 10:59:57    refine: time budget used, continues next step
+2026-11-12 11:00:02  stage refine
+refine: 20 points
+7600 runs, 6184 already done, 1416 to run
+  50/1416 runs, 66 s
+  time budget reached after 87/1416 runs; rerun to resume
+2026-11-12 11:02:11    refine: time budget used, continues next step
+2026-11-12 11:02:16  stage refine
+refine: 20 points
+7600 runs, 6271 already done, 1329 to run
+  50/1329 runs, 62 s
+  time budget reached after 88/1329 runs; rerun to resume
+2026-11-12 11:04:23    refine: time budget used, continues next step
+2026-11-12 11:04:26  stage refine
+refine: 20 points
+7600 runs, 6359 already done, 1241 to run
+  50/1241 runs, 64 s
+  time budget reached after 90/1241 runs; rerun to resume
+2026-11-12 11:06:33    refine: time budget used, continues next step
+2026-11-12 11:06:38  stage refine
+refine: 20 points
+7600 runs, 6449 already done, 1151 to run
+  50/1151 runs, 70 s
+  time budget reached after 89/1151 runs; rerun to resume
+2026-11-12 11:08:45    refine: time budget used, continues next step
+2026-11-12 11:08:49  stage refine
+refine: 20 points
+7600 runs, 6538 already done, 1062 to run
+  50/1062 runs, 77 s
+  time budget reached after 88/1062 runs; rerun to resume
+2026-11-12 11:10:57    refine: time budget used, continues next step
+2026-11-12 11:11:01  stage refine
+refine: 20 points
+7600 runs, 6626 already done, 974 to run
+  50/974 runs, 81 s
+  time budget reached after 88/974 runs; rerun to resume
+2026-11-12 11:13:10    refine: time budget used, continues next step
+2026-11-12 11:13:14  stage refine
+refine: 20 points
+7600 runs, 6714 already done, 886 to run
+  50/886 runs, 77 s
+  time budget reached after 91/886 runs; rerun to resume
+2026-11-12 11:15:22    refine: time budget used, continues next step
+2026-11-12 11:15:26  stage refine
+refine: 20 points
+7600 runs, 6805 already done, 795 to run
+  50/795 runs, 76 s
+  time budget reached after 86/795 runs; rerun to resume
+2026-11-12 11:17:33    refine: time budget used, continues next step
+2026-11-12 11:17:38  stage refine
+refine: 20 points
+7600 runs, 6891 already done, 709 to run
+  50/709 runs, 71 s
+  time budget reached after 88/709 runs; rerun to resume
+2026-11-12 11:19:45    refine: time budget used, continues next step
+2026-11-12 11:19:49  stage refine
+refine: 20 points
+7600 runs, 6979 already done, 621 to run
+  50/621 runs, 67 s
+  time budget reached after 88/621 runs; rerun to resume
+2026-11-12 11:21:57    refine: time budget used, continues next step
+2026-11-12 11:22:01  stage refine
+refine: 20 points
+7600 runs, 7067 already done, 533 to run
+  50/533 runs, 63 s
+  time budget reached after 87/533 runs; rerun to resume
+2026-11-12 11:24:08    refine: time budget used, continues next step
+2026-11-12 11:24:12  stage refine
+refine: 20 points
+7600 runs, 7154 already done, 446 to run
+  50/446 runs, 63 s
+  time budget reached after 88/446 runs; rerun to resume
+2026-11-12 11:26:19    refine: time budget used, continues next step
+2026-11-12 11:26:24  stage refine
+refine: 20 points
+7600 runs, 7242 already done, 358 to run
+  50/358 runs, 68 s
+  time budget reached after 85/358 runs; rerun to resume
+2026-11-12 11:28:31    refine: time budget used, continues next step
+2026-11-12 11:28:35  stage refine
+refine: 20 points
+7600 runs, 7327 already done, 273 to run
+  50/273 runs, 68 s
+  time budget reached after 90/273 runs; rerun to resume
+2026-11-12 11:30:42    refine: time budget used, continues next step
+2026-11-12 11:30:46  stage refine
+refine: 20 points
+7600 runs, 7417 already done, 183 to run
+  50/183 runs, 75 s
+  time budget reached after 87/183 runs; rerun to resume
+2026-11-12 11:32:53    refine: time budget used, continues next step
+2026-11-12 11:32:57  stage refine
+refine: 20 points
+7600 runs, 7504 already done, 96 to run
+  50/96 runs, 78 s
+  time budget reached after 88/96 runs; rerun to resume
+2026-11-12 11:35:06    refine: time budget used, continues next step
+2026-11-12 11:35:11  stage refine
+refine: 20 points
+7600 runs, 7592 already done, 8 to run
+  8/8 runs, 11 s
+2026-11-12 11:35:24    refine done
+2026-11-12 11:35:24  stage plots
+refined points (2x10^7 frames per seed): E1 3, E2 10, E3 FEC 8, E3 ARQ/Hybrid 7
+bootstrapping crossovers (200 resamples of the seeds) ...
+figures: e1_code_strength.png, e2_interleaving.png, e2_random_vs_burst.png, e3_delay_mean.png, e3_delay_p99.png, e3_goodput.png, e4_hybrid.png, e5_unequal_protection.png
+2026-11-12 11:36:06    plots done
+2026-11-12 11:36:06  ALL_DONE

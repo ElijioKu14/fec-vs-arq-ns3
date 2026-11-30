@@ -1,0 +1,9 @@
+section,test,detail,expected,observed,passed
+crc,CRC-32 single-bit,"exhaustive, all 1816 positions (real frames)",1816/1816 detected,1816/1816,True
+crc,CRC-32 double-bit,"exhaustive via linearity, all 1,648,020 pairs (distinct nonzero syndromes)","1,648,020/1,648,020 detected",1648020,True
+crc,CRC-32 double-bit,"20,000 random pairs on real random frames",all detected,20000/20000,True
+crc,CRC-32 random patterns,"250,000 bursts <= 32",0 undetected,0 undetected,True
+crc,CRC-32 random patterns,"250,000 bursts 33-256",0 undetected,0 undetected,True
+crc,CRC-32 random patterns,"250,000 weight 3-20",0 undetected (2^-32 per pattern),0 undetected,True
+crc,CRC-32 random patterns,"250,000 dense (weight ~ n/2)",0 undetected (2^-32 per pattern),0 undetected,True
+crc,CRC-32 random patterns,10^6 patterns in total,0 undetected,0,True

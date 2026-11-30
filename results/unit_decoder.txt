@@ -1,0 +1,6 @@
+HARQ: 12000 frames (7507 correct, 4493 failed, 0 accepted-wrong)
+M1: 12000 frames (4116 correct, 7884 failed, 0 accepted-wrong)
+M2: 12000 frames (4564 correct, 7436 failed, 0 accepted-wrong)
+M3: 12000 frames (8040 correct, 3960 failed, 0 accepted-wrong)
+SR: 12040 frames (1302 correct, 10698 failed, 40 accepted-wrong)
+decoder unit test: 60040/60040 frames identical to Python

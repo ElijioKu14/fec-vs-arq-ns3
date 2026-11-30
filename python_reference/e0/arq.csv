@@ -1,0 +1,8 @@
+section,test,detail,expected,observed,passed
+arq,attempt counter,"200,000 slots, success rate 0.9, fed in 41 random chunks",identical to naive loop,identical,True
+arq,attempt counter,"200,000 slots, success rate 0.5, fed in 41 random chunks",identical to naive loop,identical,True
+arq,attempt counter,"200,000 slots, success rate 0.05, fed in 41 random chunks",identical to naive loop,identical,True
+arq,CRC slot outcomes,"4,000 burst-channel frames (p=1e-2, L=16) vs. real random-payload frames",identical accept/reject,"identical, 3592 rejected",True
+arq,CRC undetectable patterns,40 injected zero-syndrome patterns,"all found, and real CRC passes them","40 found by slot model, 40 pass real CRC",True
+arq,ARQ vs closed form,"p = 0.001, 200,000 frames: mean transmissions 4.66400, drop rate 0.242",|z| < 3.0,4.66510 (z = +0.18); 0.242 (z = -0.42),True
+arq,ARQ vs closed form,"p = 0.0001, 2,000,000 frames: mean transmissions 1.19914, drop rate 5.79e-07",|z| < 3.0,1.19938 (z = +0.69); 5e-07 (z = -0.15),True

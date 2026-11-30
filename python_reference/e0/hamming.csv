@@ -1,0 +1,5 @@
+section,test,detail,expected,observed,passed
+hamming,Hamming single-bit,exhaustive: 16 messages x 7 positions,112/112 corrected,112/112,True
+hamming,Hamming single-bit,"10,000 frames, 1 error in each of 446 codewords",10000/10000 correct,10000/10000,True
+hamming,Hamming double-bit,exhaustive: 16 messages x 21 pairs,fails (perfect code: always miscorrects),336/336 decoded wrongly,True
+hamming,Hamming fast path,"lookup table vs. syndrome decoder, all 128 error patterns",identical,identical,True
